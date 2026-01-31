@@ -1,0 +1,30 @@
+﻿@page "/"
+@using System.Drawing
+@rendermode InteractiveServer
+
+<PageTitle>Connect Four</PageTitle>
+
+<div style="margin-bottom: 20px; border: 1px solid #ccc; padding: 15px; border-radius: 8px; max-width: 400px;">
+    <h3>🎨 Customize Game</h3>
+
+    <div style="margin-bottom: 10px;">
+        <label><strong>Player 1 Color:</strong></label>
+        <input type="color" @bind-value="p1Hex" @bind-value:event="oninput" />
+    </div>
+
+    <div>
+        <label><strong>Player 2 Color:</strong></label>
+        <input type="color" @bind-value="p2Hex" @bind-value:event="oninput" />
+    </div>
+</div>
+
+<Board
+    BoardColor="Color.Black"
+    Player1Color="@ColorTranslator.FromHtml(p1Hex)"
+    Player2Color="@ColorTranslator.FromHtml(p2Hex)"
+/>
+
+@code {
+    private string p1Hex = "#008000";
+    private string p2Hex = "#800080";
+}
